@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>המלצות בוגרים ומרצים - קורס Data Analyst</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@200;300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Assistant', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+        
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            border-radius: 1rem;
+            overflow: hidden;
+            background: #000;
+            cursor: pointer;
+        }
+        
+        .video-wrapper.vertical {
+            aspect-ratio: 9 / 16;
+        }
+        
+        .video-wrapper.horizontal {
+            aspect-ratio: 16 / 9;
+        }
+
+        .video-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .video-wrapper:hover img {
+            transform: scale(1.05);
+            filter: brightness(0.7);
+        }
+
+        .play-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0,0,0,0.2);
+            transition: background 0.3s ease;
+        }
+
+        .play-icon {
+            width: 60px;
+            height: 60px;
+            background: #2563eb;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .linkedin-card {
+            transition: all 0.3s ease;
+            border: 1px solid #e5e7eb;
+        }
+        .linkedin-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            border-color: #0a66c2;
+        }
+    </style>
+</head>
+<body class="text-slate-800 bg-white">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md shadow-sm z-50">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <img src="logo.png" alt="לוגו" class="h-14 w-auto">
+            </div>
+            <div class="hidden md:flex gap-8 font-semibold">
+                <a href="#graduates" class="hover:text-blue-600 transition">סיפורי בוגרים</a>
+                <a href="#lecturers" class="hover:text-blue-600 transition">דבר המרצים</a>
+                <a href="#quotes" class="hover:text-blue-600 transition">המלצות כתובות</a>
+            </div>
+            <a href="https://data-analyst.huji-executives.org/applicaion-form/" target="_blank" class="bg-blue-600 text-white px-6 py-2 rounded-full font-bold hover:bg-blue-700 transition shadow-md inline-block">
+                הצטרפו לקורס
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="pt-32 pb-16 px-6 text-center gradient-bg">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">
+                הדרך שלך לקריירה ב-Data & AI מתחילה <span class="text-blue-600">בסיפורי ההצלחה שלנו</span>
+            </h1>
+            <p class="text-xl text-slate-600 mb-10 max-w-2xl mx-auto">
+                למעלה מ-1,000 בוגרים כבר השתלבו בתעשיית ההייטק. שמעו מהם איך הקורס שינה להם את החיים.
+            </p>
+        </div>
+    </header>
+
+    <!-- Graduates Video Section -->
+    <section id="graduates" class="py-20 px-6 max-w-7xl mx-auto">
+        <div class="flex items-center gap-4 mb-12">
+            <div class="h-1 w-12 bg-blue-600 rounded"></div>
+            <h2 class="text-3xl font-bold text-slate-900">הבוגרים שלנו מספרים בוידאו</h2>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <!-- בוגרת 1 - מיכל לוי -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-xl border border-slate-100 flex flex-col">
+                <div class="video-wrapper vertical" onclick="loadVideo(this, 's9-JRObyTh0')">
+                    <img src="https://img.youtube.com/vi/s9-JRObyTh0/hqdefault.jpg" alt="מיכל לוי">
+                    <div class="play-overlay">
+                        <div class="play-icon">
+                            <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-bold text-xl mb-2 text-blue-700">מיכל לוי</h3>
+                    <p class="text-slate-500 text-sm">בוגרת קורס דאטה אנליסט</p>
+                    <p class="mt-4 text-slate-700">"הליווי האישי והפרויקטים המעשיים היו ההבדל בין ללמוד לבין להצליח באמת."</p>
+                </div>
+            </div>
+
+            <!-- בוגר 3 - אבינועם ברק -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-xl border border-slate-100 flex flex-col">
+                <div class="video-wrapper vertical" onclick="loadVideo(this, '8OH2c5hk-Ng')">
+                    <img src="https://img.youtube.com/vi/8OH2c5hk-Ng/hqdefault.jpg" alt="אבינועם ברק">
+                    <div class="play-overlay">
+                        <div class="play-icon">
+                            <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-bold text-xl mb-2 text-blue-700">אבינועם ברק</h3>
+                    <p class="text-slate-500 text-sm">סיפור הצלחה אישי</p>
+                    <p class="mt-4 text-slate-700">"הכלים שקיבלתי בקורס פתחו לי דלתות בחברות הטכנולוגיה המובילות בישראל."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lecturers Section -->
+    <section id="lecturers" class="py-20 bg-slate-900 text-white px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center gap-4 mb-12">
+                <div class="h-1 w-12 bg-blue-400 rounded"></div>
+                <h2 class="text-3xl font-bold">המרצים והצצה לתוך הקורס</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 max-w-md mx-auto">
+                <!-- מנטורית 1 - עדיה טל -->
+                <div class="flex flex-col gap-6">
+                    <div class="video-wrapper vertical border-2 border-slate-700 shadow-2xl" onclick="loadVideo(this, 'qz17IvO8rK0')">
+                        <img src="https://img.youtube.com/vi/qz17IvO8rK0/hqdefault.jpg" alt="עדיה טל">
+                        <div class="play-overlay">
+                            <div class="play-icon">
+                                <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-blue-400">עדיה טל</h3>
+                        <p class="text-slate-400 mb-2">מנטורית בקורס</p>
+                        <p class="text-slate-300 italic">"אני כאן כדי לוודא שכל סטודנט יממש את הפוטנציאל שלו ויגיע מוכן לראיונות."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Written Recommendations Section -->
+    <section id="quotes" class="py-24 px-6 bg-slate-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">מה הבוגרים שלנו כותבים בלינקדאין</h2>
+                <p class="text-slate-600">המלצות אמיתיות מרשת הקשרים המקצועית</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- פוסט 1 - יעד בוקר -->
+                <div class="bg-white p-8 rounded-2xl linkedin-card flex flex-col h-full shadow-sm">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 bg-blue-100 rounded-full flex items-center justify-center font-bold text-blue-600 text-xl border-2 border-blue-50">יב</div>
+                        <div>
+                            <div class="font-bold text-lg text-slate-900 flex items-center gap-2">
+                                יעד בוקר 
+                                <span class="text-blue-600">
+                                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                                </span>
+                            </div>
+                            <p class="text-slate-500 text-sm italic">בוגר קורס דאטה אנליסט</p>
+                        </div>
+                    </div>
+                    <p class="text-slate-700 leading-relaxed mb-6 flex-grow">
+                        "חברים וחברות יקרים, רוצה להמליץ בחום על קורס דאטה אנליסט! חוויה לימודית מעשירה, פרקטית וממוקדת בצרכי השוק היום. הכלים שקיבלתי בקורס היו קריטיים עבורי בכניסה לתפקיד החדש."
+                    </p>
+                    <a href="https://www.linkedin.com/posts/yoed-boker-99999a14_%D7%97%D7%91%D7%A8%D7%99%D7%9D-%D7%95%D7%97%D7%91%D7%A8%D7%95%D7%AA-%D7%99%D7%A7%D7%A8%D7%99%D7%9D-%D7%A8%D7%95%D7%A6%D7%94-%D7%9C%D7%94%D7%9E%D7%9C%D7%99%D7%A5-%D7%A2%D7%9C-%D7%A7%D7%95%D7%A8%D7%A1-%D7%93%D7%90%D7%98%D7%94-activity-7275255816750780417-uyGr" target="_blank" class="text-blue-600 font-semibold hover:underline flex items-center gap-1">
+                        לפוסט המלא בלינקדאין
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                    </a>
+                </div>
+
+                <!-- פוסט 2 - שירה ג'ייקובס -->
+                <div class="bg-white p-8 rounded-2xl linkedin-card flex flex-col h-full shadow-sm">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 bg-blue-100 rounded-full flex items-center justify-center font-bold text-blue-600 text-xl border-2 border-blue-50">שג</div>
+                        <div>
+                            <div class="font-bold text-lg text-slate-900 flex items-center gap-2">
+                                שירה ג'ייקובס
+                                <span class="text-blue-600">
+                                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                                </span>
+                            </div>
+                            <p class="text-slate-500 text-sm italic">בוגרת קורס דאטה אנליסט | אמא בקריירה</p>
+                        </div>
+                    </div>
+                    <p class="text-slate-700 leading-relaxed mb-6 flex-grow">
+                        "בתור אמא שחיפשה לעשות שינוי קריירה משמעותי, הקורס הזה היה בדיוק מה שהייתי צריכה. השילוב בין הגמישות לבין הידע הפרקטי איפשר לי ללמוד ולהשתלב בתחום הדאטה בצורה מקצועית."
+                    </p>
+                    <a href="https://www.linkedin.com/posts/shirajacobs1_dataanalyst-careerchange-workingmom-activity-7355127523808075776-GJiU" target="_blank" class="text-blue-600 font-semibold hover:underline flex items-center gap-1">
+                        לפוסט המלא בלינקדאין
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 px-6 bg-blue-600 text-white text-center">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-3xl md:text-5xl font-bold mb-8">רוצים להיות סיפור ההצלחה הבא?</h2>
+            <a href="https://data-analyst.huji-executives.org/applicaion-form/" target="_blank" class="inline-block bg-slate-900 text-white px-8 py-4 rounded-xl font-bold hover:bg-slate-800 transition shadow-lg">
+                הרשמה לקורס
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-slate-100 text-center text-slate-500">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-center justify-center gap-3 mb-4">
+                <img src="logo.png" alt="לוגו הכשרת מנהלים" class="h-12 w-auto">
+                <span class="text-xl font-bold text-blue-700">הכשרת מנהלים</span>
+            </div>
+            <p>© 2024 כל הזכויות שמורות לאקדמיית הדאטה</p>
+        </div>
+    </footer>
+
+    <script>
+        function loadVideo(container, videoId) {
+            container.innerHTML = `
+                <iframe 
+                    src="https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0" 
+                    title="YouTube video player" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            `;
+            container.onclick = null;
+        }
+    </script>
+</body>
+</html>
